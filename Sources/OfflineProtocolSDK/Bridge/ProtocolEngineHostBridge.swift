@@ -118,6 +118,18 @@ enum ProtocolEngineHostBridge {
 
     // MARK: - Blocking, files, presence
 
+    /// Asks for a fast link to `peerId` (ADR 0038); returns the link id.
+    static func requestFastLink(host: ProtocolEngineHost, env: EngineBridgeEnvironment, arguments: Any?) throws -> Any? {
+        let m = try A.map(arguments, for: "requestFastLink")
+        return try host.requireProtocol().requestFastLink(peerId: try A.requireString(m, "peerId"))
+    }
+
+    /// Ends the fast link with `peerId`; returns whether there was one.
+    static func closeFastLink(host: ProtocolEngineHost, env: EngineBridgeEnvironment, arguments: Any?) throws -> Any? {
+        let m = try A.map(arguments, for: "closeFastLink")
+        return try host.requireProtocol().closeFastLink(peerId: try A.requireString(m, "peerId"))
+    }
+
     static func blockUser(host: ProtocolEngineHost, env: EngineBridgeEnvironment, arguments: Any?) throws -> Any? {
         let m = try A.map(arguments, for: "blockUser")
         try host.requireProtocol().blockUser(userId: try A.requireString(m, "userId"))
@@ -375,21 +387,7 @@ enum ProtocolEngineHostBridge {
            StorageNamespace.account(appId: live.appId, profile: live.profile) == namespace {
             throw HostError.illegalState("Refusing to wipe storage for the running account; call destroy() first")
         }
-        // Secure storage first: it holds the key every sealed protocol-state
-        // record is written under, so an interrupted wipe leaves the remainder
-        // as ciphertext nobody can open rather than readable state.
-        var firstError: Error?
-        do {
-            try MlsSecureStorage.wipeAccount(accountNamespace: namespace)
-        } catch {
-            firstError = error
-        }
-        do {
-            try AppContainerProtocolStateStorage.wipeAccount(accountNamespace: namespace)
-        } catch {
-            firstError = firstError ?? error
-        }
-        if let firstError = firstError { throw firstError }
+        try OfflineProtocolReferenceStorage.wipe(appId: appId, profile: profile)
         return nil
     }
 

@@ -26,8 +26,8 @@ let package = Package(
         // imports, which is also the directory its headers sit in.
         .binaryTarget(
             name: "offline_protocolFFI",
-            url: "https://github.com/Offline-Protocol/offline-protocol-sdk/releases/download/v0.33.0/offline-protocol-0.33.0-swiftpm-xcframework.zip",
-            checksum: "c021b7b7b84ded56c930bfad10e78e250564b210ac82c60de9a908f04481ed80"
+            url: "https://github.com/Offline-Protocol/offline-protocol-sdk/releases/download/v0.34.0/offline-protocol-0.34.0-swiftpm-xcframework.zip",
+            checksum: "6728b0685314549e1af950f777469829512820cda212e8ebae0ca4efcb2e1eaf"
         ),
         .target(
             name: "OfflineProtocolSDK",
