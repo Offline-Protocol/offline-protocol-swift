@@ -13,7 +13,7 @@ In Xcode, add the package by URL and pick a version. In a manifest:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Offline-Protocol/offline-protocol-swift.git", from: "0.35.0")
+    .package(url: "https://github.com/Offline-Protocol/offline-protocol-swift.git", from: "0.35.1")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -26,7 +26,7 @@ Requirements: iOS 13.0 or later. iOS only: the binary
 has no macOS or Mac Catalyst slice.
 
 Integrators should read the
-[Native iOS distribution guide](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.0/docs/ios-native-distribution.md)
+[Native iOS distribution guide](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.1/docs/ios-native-distribution.md)
 on the main repository at the **same `X.Y.Z` as this package** (see `VERSION`)
 before wiring transports and permissions.
 
@@ -48,7 +48,7 @@ hands inbound bytes back.
 ## Getting started
 
 1. `import OfflineProtocolSDK`
-2. Build `ProtocolConfig` (see [configuration](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.0/docs/configuration.md) on the main repo)
+2. Build `ProtocolConfig` (see [configuration](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.1/docs/configuration.md) on the main repo)
 3. `let engine = try OfflineProtocol(config: config)`
 4. `engine.setEventCallback(callback: …)` **before** `start()`
 5. `let adoption = try OfflineProtocolReferenceStorage.initializeMls(on: engine, appLabel: config.appId, profile: config.profile)`
@@ -61,15 +61,15 @@ Upgrading an app that already initializes MLS with its own storage providers
 or `initializeMlsWithFileStores` (every app on 0.33.0 and earlier)? Keep them.
 The reference storage holds nothing for those accounts, so switching starts a
 fresh identity, and `adoption.warning` does not report it (see
-[UPGRADING §12.3](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.0/docs/UPGRADING.md#123-native-ios-bump-the-swift-package-not-a-hand-built-xcframework)).
+[UPGRADING §12.3](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.1/docs/UPGRADING.md#123-native-ios-bump-the-swift-package-not-a-hand-built-xcframework)).
 
 A custom protocol-state backend is verified once, before you wire it in: run
 `StorageConformance.run(on:)` against a scratch instance, off the main thread
 (the suite blocks on writes of several megabytes). Green is what makes a
 backend supported (see the
-[distribution guide](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.0/docs/ios-native-distribution.md)).
+[distribution guide](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.1/docs/ios-native-distribution.md)).
 Lab-only cleartext and `OfflineProtocolDevelopmentCleartextConfig` are in
-[native development cleartext](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.0/docs/native-development-cleartext.md).
+[native development cleartext](https://github.com/Offline-Protocol/offline-protocol-sdk/blob/v0.35.1/docs/native-development-cleartext.md).
 
 Transports, plist entries, and background modes are still application wiring;
 the package ships the managers, not a drop-in mesh UI.
